@@ -22,7 +22,7 @@
     "rimraf": "^5.0.10",
     "dotenv-cli": "^8.0.0",
     "tar": "^7.4.3",
-    "prisma": "^6.7.0"
+    "prisma": "^7.10.1"
   },
   "packageManager": "pnpm@10.8.1",
   "engines": {

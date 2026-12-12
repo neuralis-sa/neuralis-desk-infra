@@ -1,0 +1,36 @@
+# Dependabot : mises à jour hebdomadaires regroupées + correctifs de sécurité regroupés.
+# Les correctifs de sécurité sont ouverts dès qu'une alerte est publiée (indépendamment du planning).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: Europe/Zurich
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      all:
+        applies-to: version-updates
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ["*"]

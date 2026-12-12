@@ -22,17 +22,17 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Install dependencies
         run: pnpm install
@@ -91,7 +91,7 @@ jobs:
 
       - name: Configure 1Password CLI
         if: steps.final-env.outputs.environment != 'none'
-        uses: 1password/install-cli-action@v1
+        uses: 1password/install-cli-action@v4
 
       - name: Sync azure credentials from 1Password
         if: steps.final-env.outputs.environment != 'none'
@@ -130,12 +130,12 @@ jobs:
 
       - name: Azure Login
         if: steps.final-env.outputs.environment != 'none'
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           creds: '{"clientId":"${{ steps.load-azure-creds.outputs.AZURE_CLIENT_ID }}","clientSecret":"${{ steps.load-azure-creds.outputs.AZURE_CLIENT_SECRET }}","subscriptionId":"${{ steps.load-azure-creds.outputs.AZURE_SUBSCRIPTION_ID }}","tenantId":"${{ steps.load-azure-creds.outputs.AZURE_TENANT_ID }}"}'
 
       - name: Azure CLI script
-        uses: azure/cli@v2
+        uses: azure/cli@v3
         with:
           azcliversion: 2.83.0
           inlineScript: |

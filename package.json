@@ -21,7 +21,7 @@
     "@azure/static-web-apps-cli": "^2.0.6",
     "rimraf": "^5.0.10",
     "dotenv-cli": "^8.0.0",
-    "tar": "^7.4.3",
+    "tar": "^8.1.7",
     "prisma": "^6.7.0"
   },
   "packageManager": "pnpm@10.8.1",
